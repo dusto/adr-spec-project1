@@ -4,23 +4,22 @@
 
 This repo follows the shared rules in
 `../adr-spec-architecture/agents/shared-rules.md`. Read them first; they are not
-repeated here. CI checks out the architecture repo at the tag in
-`.architecture-version`; locally, keep `../adr-spec-architecture` at that tag.
+repeated here. Keep `../adr-spec-architecture` on `main` (ADRs are append-only); read
+contracts at the tag in `.architecture-version`.
 
 | What | Where |
 |------|-------|
-| This repo's ADR prefix | `A` |
-| Global ADRs | `../adr-spec-architecture/adr/` — cite `G-NNNN Rn` |
-| Local ADRs | `docs/adr/` — cite `A-NNNN Rn` |
+| This repo's ADRs (prefix `A`) | `../adr-spec-architecture/adr/project1/`: cite `A-NNNN Rn` |
+| Global ADRs | `../adr-spec-architecture/adr/global/`: cite `G-NNNN Rn` |
+| New ADRs | PR in the architecture repo, **never** in this repo |
 | Living specs | `openspec/specs/` |
 | In-flight changes | `openspec/changes/` |
-| Contracts this repo implements | `../adr-spec-architecture/design/contracts/orders-api.md` (**provider**) |
+| Contracts this repo implements | `design/contracts/orders-api.md` (**provider**) at the pinned tag |
 
 ## Verify
 
 ```sh
 make check   # placeholder: this example repo has no code
-../adr-spec-architecture/scripts/gen-adr-index.sh docs/adr --check
 ../adr-spec-architecture/scripts/check-adr-refs.sh .
 ```
 
